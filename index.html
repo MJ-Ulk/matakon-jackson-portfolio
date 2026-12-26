@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matakon Jackson — Architect & BIM</title>
+<meta name="description" content="Portfolio of Ulrich Jackson Matakon Mugnutou — licensed architect (ONAC N° 726) and BIM coordinator. ISO 19650 bridge information model, BIM research, and architecture from design to as-built.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --cream:#EEE5C2; --sun:#FAD564; --lime:#D3DC7C; --sage:#8EBD9D; --teal:#1B475D;
+  --paper:#FFFFFF; --ink:#12313F; --ink2:#3d5a66; --line:rgba(27,71,93,.16); --tealD:#123444;
+  --serif:"Archivo","Segoe UI",system-ui,sans-serif;
+  --sans:"Archivo","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:620;font-stretch:112%;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.4vw,3.6rem)}
+h3{font-size:1.6rem}
+.kicker{font:500 .95rem/1.4 var(--sans);color:var(--ink2);margin-bottom:14px}
+.lead{font-size:1.1rem;color:var(--ink2);max-width:64ch}
+section{padding:100px 0}
+.dark{background:var(--teal);color:var(--cream)}
+.dark .kicker{color:var(--lime)} .dark .lead{color:#c9d6cf}
+.pill{display:inline-block;font:600 .7rem/1 var(--mono);letter-spacing:.08em;padding:6px 10px;border-radius:99px;background:var(--cream);color:var(--teal);border:1px solid var(--line)}
+.dark .pill{background:rgba(238,229,194,.08);color:var(--cream);border-color:rgba(238,229,194,.2)}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:1.25rem}
+.brand b{width:36px;height:36px;border-radius:50%;background:var(--teal);color:var(--sun);display:grid;place-items:center;font:700 .85rem var(--sans);letter-spacing:.05em}
+nav ul{display:flex;gap:4px;list-style:none}
+nav ul a{display:block;padding:8px 14px;border-radius:99px;text-decoration:none;font-size:.86rem;color:var(--ink2)}
+nav ul a:hover,nav ul a.active{background:var(--cream);color:var(--teal)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:1.1rem;color:var(--teal);cursor:pointer}
+@media(max-width:900px){.burger{display:block}nav ul{display:none;position:absolute;top:62px;left:0;right:0;background:var(--paper);flex-direction:column;padding:12px 16px;border-bottom:1px solid var(--line)}nav ul.open{display:flex}}
+
+/* hero */
+#hero{padding:40px 0 56px;background:var(--paper);position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:30px;align-items:center;min-height:min(640px,calc(100svh - 170px))}
+#hero h1{font-size:clamp(2.4rem,4.7vw,4.3rem);font-stretch:114%;font-weight:640}
+#hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+#hero h1 .line>span{display:block}
+.tag{font-size:1.15rem;color:var(--ink2);margin:22px 0 28px;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;text-decoration:none;font-weight:600;font-size:.92rem;border:1.5px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer;font-family:var(--sans);transition:background .2s,color .2s}
+.btn.fill{background:var(--teal);color:var(--cream)}
+.btn:hover{background:var(--sun);color:var(--teal);border-color:var(--teal)}
+.btn:focus-visible,nav a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hero-3d{position:relative;margin:0;height:100%;min-height:440px}
+.hero-3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 50%,#000 58%,transparent 100%)}
+.hero-3d figcaption{position:absolute;left:0;right:0;bottom:0;font-size:.82rem;color:var(--ink2);max-width:44ch}
+.hero-3d.nogl{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.stats div{padding:14px 0;border-top:2px solid var(--teal)}
+.stats b{font-family:var(--serif);font-size:2.2rem;font-weight:600;font-stretch:112%;display:block;color:var(--teal);line-height:1.1}
+.stats span{font-size:.84rem;color:var(--ink2)}
+@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);min-height:0}.hero-3d{min-height:0;height:auto}.hero-3d canvas{position:relative;height:auto;aspect-ratio:1/.85}.hero-3d figcaption{position:static;margin-top:4px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 4D build sequence */
+#build{padding:0;background:var(--paper);border-top:1px solid var(--line)}
+.build-in{min-height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:center;padding-top:80px;padding-bottom:30px}
+#build h2{font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:22px}
+.steps{list-style:none;counter-reset:st}
+.steps li{border-top:1px solid var(--line);padding:12px 0 12px 34px;position:relative;color:var(--ink2);transition:color .3s}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:13px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--sage);font:500 .72rem/19px var(--mono);text-align:center;color:var(--teal);background:#fff;transition:background .3s}
+.steps li.done::before{background:var(--sage);border-color:var(--sage)}
+.steps li.on::before{background:var(--c);border-color:var(--teal)}
+.steps li b{display:block;font-weight:650;font-size:1.02rem;color:var(--teal)}
+.steps .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.steps .more>div{overflow:hidden}
+.steps li.on .more{grid-template-rows:1fr}
+.steps .more p{font-size:.92rem;margin-top:4px;max-width:46ch}
+.steps .more code{display:inline-block;font:.78rem var(--mono);color:var(--teal);background:var(--cream);padding:3px 8px;border-radius:6px;margin-top:6px}
+.build-3d{position:relative;height:min(74svh,640px);background:linear-gradient(#fff,#fbf8ec);border-radius:24px;border:1px solid var(--line);overflow:hidden}
+.build-3d canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 80% 75% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 80% 75% at 50% 50%,#000 62%,transparent 100%)}
+.build-progress{position:absolute;left:20px;right:20px;bottom:18px;height:4px;border-radius:9px;background:var(--cream);overflow:hidden}
+.build-progress i{display:block;height:100%;background:var(--teal);transform:scaleX(0);transform-origin:left}
+.build-note{position:absolute;left:20px;top:16px;font-size:.8rem;color:var(--ink2)}
+#build.nogl .build-3d{display:none}
+@media(prefers-reduced-motion:reduce){.build-note,.build-progress{display:none}.build-3d{position:sticky;top:90px}}
+@media(prefers-reduced-motion:reduce) and (max-width:900px){.build-3d{position:relative;top:0}}
+@media(max-width:900px){.build-in{grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;padding-top:74px}.build-3d{height:40svh;order:-1}#build h2{margin-bottom:8px;font-size:1.6rem}.steps li{padding:7px 0 7px 32px}.steps li::before{top:8px}.steps .more p{font-size:.86rem}}
+
+/* featured bridge */
+.feat-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:40px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(238,229,194,.18);border-radius:16px;overflow:hidden;margin:30px 0}
+.facts div{background:var(--tealD);padding:18px}
+.facts b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:500;color:var(--sun)}
+.facts span{font-size:.8rem;color:#c9d6cf}
+@media(max-width:900px){.feat-head{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}}
+
+/* viewer */
+.viewer{display:grid;grid-template-columns:270px 1fr 270px;background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;min-height:620px;border:1px solid rgba(238,229,194,.4)}
+.v-side{padding:16px;font-size:.84rem;overflow:auto;max-height:680px;background:#fff;border-right:1px solid var(--line)}
+.v-side+.v-stage+.v-side{border-right:0;border-left:1px solid var(--line)}
+.v-search{width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid var(--sage);font:.84rem var(--sans);color:var(--ink);outline:none}
+.v-search:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(250,213,100,.5)}
+.v-names{max-height:230px;overflow:auto;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:4px 8px}
+.v-mini{display:flex;gap:6px;margin-top:6px;align-items:center}
+.v-mini button{white-space:nowrap;font:600 .7rem var(--sans);padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--cream);color:var(--teal);cursor:pointer}
+.v-count{font:.7rem var(--mono);color:var(--ink2);margin-left:auto}
+.v-side h4{font:650 .82rem/1.2 var(--sans);color:var(--teal);margin:18px 0 8px}
+.v-side h4:first-child{margin-top:0}
+.v-side label{display:flex;align-items:center;gap:7px;padding:3px 0;cursor:pointer}
+.v-side label span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.v-side label i{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.v-side small{margin-left:auto;color:var(--ink2);font:.68rem var(--mono)}
+.v-side dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.v-side dt{color:var(--ink2);font-size:.74rem}
+.v-side dd{font-family:var(--mono);font-size:.76rem;word-break:break-all}
+.v-stage{position:relative;display:flex;flex-direction:column}
+.v-bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px;border-bottom:1px solid var(--line);background:#fff;align-items:center}
+.v-bar button,.v-bar label.b{font:600 .74rem var(--sans);padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--cream);color:var(--teal);cursor:pointer}
+.v-bar button:hover{background:var(--sun)}
+.v-canvas{flex:1;position:relative;min-height:520px}
+.v-canvas canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.v-canvas.drag{outline:3px dashed var(--teal);outline-offset:-10px}
+.v-status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--teal);color:var(--cream);padding:12px 20px;border-radius:99px;font-size:.85rem;pointer-events:none;text-align:center;max-width:80%}
+.v-hint{color:var(--ink2);font-size:.82rem}
+.v-map{display:inline-block;margin-top:10px;font-size:.78rem;color:var(--teal)}
+@media(max-width:1000px){.viewer{grid-template-columns:1fr}.v-side{max-height:none}.v-canvas{min-height:420px}}
+
+/* ISO blocks */
+.iso-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px}
+.card{background:var(--tealD);border:1px solid rgba(238,229,194,.14);border-radius:18px;padding:26px}
+.light .card,.card.light{background:var(--paper);border-color:var(--line)}
+.card h3{margin-bottom:6px}
+.card p{color:#c9d6cf;font-size:.93rem}
+.card.light p{color:var(--ink2)}
+@media(max-width:900px){.iso-grid{grid-template-columns:minmax(0,1fr)}}
+.names{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.names button{font:.78rem var(--mono);text-align:left;padding:9px 12px;border-radius:10px;border:1px solid rgba(238,229,194,.16);background:transparent;color:var(--cream);cursor:pointer;word-break:break-all}
+.names button.on{background:var(--sun);color:var(--teal);border-color:var(--sun)}
+.fields{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.fields div{background:rgba(238,229,194,.08);border-radius:10px;padding:8px 10px;min-width:90px}
+.fields b{font:700 1rem var(--mono);color:var(--sun);display:block}
+.fields small{font-size:.74rem;color:#c9d6cf;display:block}
+.fields span{font-size:.78rem}
+.cde{display:grid;grid-template-columns:repeat(5,1fr);margin-top:16px;border-radius:12px;overflow:hidden}
+.cde div{padding:12px 10px;border-radius:0!important}
+@media(max-width:600px){.cde{grid-template-columns:1fr 1fr}}
+.cde div b{display:block;font:700 1.05rem var(--mono)}
+.cde div small{font-size:.74rem;display:block;line-height:1.35;margin-top:4px}
+.tree{font:.82rem/1.9 var(--mono);margin-top:10px;overflow-x:auto}
+.tree div{white-space:nowrap}
+.tree em{font-style:normal;color:var(--sun)}
+.elev svg{width:100%;height:auto;margin-top:10px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.shots figure{border-radius:14px;overflow:hidden;background:var(--tealD);aspect-ratio:16/10;cursor:zoom-in}
+.shots img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.shots{grid-template-columns:1fr}}
+.checks{list-style:none;margin-top:10px}
+.checks li{padding:8px 0 8px 26px;border-top:1px solid rgba(238,229,194,.12);position:relative;font-size:.9rem;color:#dbe4de}
+.checks li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--lime)}
+
+/* research */
+.r-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0}
+.flow4 div{background:var(--cream);border-radius:14px;padding:16px;border-top:5px solid var(--c)}
+.flow4 b{font:650 .95rem var(--sans);color:var(--teal)}
+.flow4 p{font-size:.86rem;color:var(--ink2);margin-top:6px}
+.chart .row{display:grid;grid-template-columns:170px 1fr 46px;gap:10px;align-items:center;font-size:.8rem;padding:3px 0}
+.chart .bar{display:flex;height:16px;border-radius:5px;overflow:hidden;background:var(--cream)}
+.chart .bar i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;margin:10px 0 14px;color:var(--ink2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.kpis div{background:var(--cream);border-radius:14px;padding:16px}
+.kpis b{font-family:var(--serif);font-size:1.9rem;font-weight:500;color:var(--teal);display:block;line-height:1.1}
+.kpis span{font-size:.78rem;color:var(--ink2)}
+@media(max-width:900px){.r-grid{grid-template-columns:minmax(0,1fr)}.flow4{grid-template-columns:1fr 1fr}.chart .row{grid-template-columns:120px 1fr 40px}}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.gal figure{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--cream);cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+@media(max-width:800px){.gal{grid-template-columns:repeat(2,1fr)}}
+video{width:100%;border-radius:16px;background:#000;margin-top:22px}
+
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 30px}
+.filters button{font:600 .82rem var(--sans);padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--teal);cursor:pointer}
+.filters button.on{background:var(--teal);color:var(--cream);border-color:var(--teal)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:24px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;transition:.25s;padding:0}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(27,71,93,.45)}
+.pcard .ph{aspect-ratio:16/10;background:var(--cream);overflow:hidden;position:relative}
+.pcard .ph img{width:100%;height:100%;object-fit:cover}
+.pcard .tx{padding:18px 20px 22px}
+.pcard .meta{font:500 .82rem var(--sans);color:var(--ink2)}
+.pcard h3{margin:6px 0 8px;font-size:1.45rem}
+.pcard p{font-size:.9rem;color:var(--ink2)}
+.stagebar{display:flex;gap:4px;margin-top:14px}
+.stagebar i{flex:1;height:6px;border-radius:99px;background:var(--cream)}
+.stagebar i.on{background:var(--c)}
+.stagelab{display:flex;justify-content:space-between;font-size:.66rem;color:var(--ink2);margin-top:5px;font-family:var(--mono)}
+.pcard.hide{display:none}
+
+/* modal */
+dialog{border:none;border-radius:24px;width:min(1180px,95vw);max-height:92vh;padding:0;background:var(--paper);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(18,49,63,.7);backdrop-filter:blur(3px)}
+.m-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:var(--paper);border-bottom:1px solid var(--line)}
+.x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--cream);cursor:pointer;font-size:1rem;color:var(--teal)}
+.m-body{padding:28px 30px 40px}
+.m-body h2{font-size:clamp(2rem,4vw,3rem)}
+.m-cols{display:grid;grid-template-columns:1.5fr 1fr;gap:34px;margin-top:20px}
+.m-cols dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:.9rem;background:var(--cream);border-radius:16px;padding:18px}
+.m-cols dt{font:600 .82rem/1.6 var(--sans);color:var(--ink2)}
+.m-cols ul{padding-left:18px;color:var(--ink2);margin-top:10px}
+@media(max-width:800px){.m-cols{grid-template-columns:1fr}}
+.timeline{margin-top:36px}
+.tstage{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.tstage .lab{position:relative;padding-left:22px}
+.tstage .lab::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.tstage .lab b{font-family:var(--serif);font-size:1.35rem;font-weight:500;display:block}
+.tstage .lab small{color:var(--ink2);font-size:.8rem;display:block}
+.tstage .lab a{display:inline-block;margin-top:10px;font-size:.8rem;color:var(--teal);font-weight:600}
+.tstage .gal{margin-top:0;grid-template-columns:repeat(3,1fr)}
+@media(max-width:800px){.tstage{grid-template-columns:1fr}.tstage .gal{grid-template-columns:repeat(2,1fr)}}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:200;background:rgba(10,30,40,.94);display:none;align-items:center;justify-content:center;padding:30px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+#lb button{position:absolute;background:var(--sun);border:none;color:var(--teal);width:46px;height:46px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+#lb .c{top:20px;right:20px}#lb .p{left:20px;top:50%}#lb .n{right:20px;top:50%}
+#lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--cream);font-size:.85rem}
+
+/* about + contact */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.tl{list-style:none;border-left:2px solid var(--sage);padding-left:24px}
+.tl li{position:relative;padding-bottom:22px}
+.tl li::before{content:"";position:absolute;left:-31px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--sun);border:2px solid var(--teal)}
+.tl small{font:500 .76rem var(--mono);color:var(--teal)}
+.tl b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:500}
+.tl span{font-size:.9rem;color:var(--ink2)}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.skills span{padding:8px 14px;border-radius:99px;font-size:.84rem;background:var(--c,var(--cream));color:var(--teal)}
+.tl em{display:block;font-style:normal;font-size:.8rem;color:var(--teal);margin:2px 0 4px}
+.comp{display:grid;gap:10px;margin-top:24px}
+.comp div{border-left:3px solid var(--sun);padding:4px 0 4px 14px}
+.comp b{display:block;font-size:.92rem;color:var(--teal)}
+.comp span{font-size:.85rem;color:var(--ink2)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:50px;margin-top:56px;border-bottom:1px solid var(--line)}
+.edu div{display:grid;grid-template-columns:110px 1fr;column-gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.edu small{font:500 .76rem/1.9 var(--mono);color:var(--teal);grid-row:span 2}
+.edu b{display:block;font-family:var(--serif);font-weight:600;font-size:1.08rem}
+.edu span{font-size:.82rem;color:var(--ink2)}
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(238,229,194,.18);border-radius:16px;overflow:hidden}
+.contact-grid>*{background:var(--tealD);padding:18px 20px;text-decoration:none;color:var(--cream);word-break:break-word}
+.contact-grid a:hover{background:#0f2c3a}
+.contact-grid small{display:block;font:500 .8rem var(--sans);color:var(--lime);margin-bottom:4px}
+.contact-grid b{font-weight:500}
+.v-file-row{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.v-file-row label{align-items:flex-start!important}
+.v-file-row b{display:block;font-weight:600;font-size:.8rem;line-height:1.25}
+.v-file-row code{display:block;font:.6rem var(--mono);color:var(--ink2);word-break:break-all;white-space:normal}
+.v-file-row span{max-width:none!important;white-space:normal!important}
+.v-file-row button{font:600 .64rem var(--sans);padding:3px 8px;border-radius:99px;border:1px solid var(--line);background:var(--cream);color:var(--teal);cursor:pointer}
+.v-file-row small{margin:0!important}
+@media(max-width:900px){.about-grid,.edu,.contact-grid{grid-template-columns:minmax(0,1fr)}}
+#contact h2{font-size:clamp(2.2rem,5vw,4rem);max-width:16ch;margin-bottom:26px}
+#contact .btn{border-color:var(--sun);color:var(--sun)}
+#contact .btn.fill{background:var(--sun);color:var(--teal)}
+footer{background:var(--tealD);color:#9fb6bf;font-size:.8rem;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.missing{display:grid;place-items:center;height:100%;color:var(--ink2);font:.75rem var(--mono);text-align:center;padding:10px;background:repeating-linear-gradient(45deg,var(--cream) 0 12px,#e7ddb6 12px 24px)}
+@media print{nav.top,.btns,.filters,.v-bar,#lb,dialog{display:none!important}section{padding:30px 0}.dark{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <a class="brand" href="#hero"><b>MJ</b>Matakon Jackson</a>
+  <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  <ul id="menu">
+    <li><a href="#build">4D sequence</a></li>
+    <li><a href="#bridge">Bridge BIM</a></li>
+    <li><a href="#iso">ISO 19650</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#work">Architecture</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Ulrich Jackson Matakon Mugnutou · Porto, open to relocation</p>
+        <h1><span class="line"><span>BIM coordinator</span></span><span class="line"><span>and licensed</span></span><span class="line"><span>architect.</span></span></h1>
+        <p class="tag">I turn 2D drawings into coordinated, georeferenced IFC models under ISO 19650, and take them back to site with Scan-to-BIM and BIM-to-Field checks.</p>
+        <div class="btns">
+          <a class="btn fill" href="#build">See the bridge built</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <figure class="hero-3d">
+        <canvas id="hero3d" aria-label="3D view of the Most Tunjščica bridge model" role="img"></canvas>
+        <figcaption>Most Tunjščica, Slovenia: 82 elements read from the IFC 4.3 files (reinforcement hidden here).</figcaption>
+      </figure>
+    </div>
+    <div class="stats">
+      <div><b>5 yrs</b><span>design, BIM coordination and site supervision</span></div>
+      <div><b>4</b><span>countries: Cameroon, France, Portugal, Slovenia</span></div>
+      <div><b>IFC 4.3</b><span>georeferenced bridge model</span></div>
+      <div><b>APS → PID</b><span>full lifecycle experience</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4D CONSTRUCTION SEQUENCE -->
+<section id="build">
+  <div class="wrap build-in">
+    <div>
+      <p class="kicker">4D construction sequence · Most Tunjščica</p>
+      <h2>The bridge, built in six steps.</h2>
+      <ol class="steps">
+        <li style="--c:var(--cream)"><b>Site and watercourse</b><div class="more"><div><p>Existing terrain as a Toposolid and the stone-in-concrete slope lining under the bridge, placed on the Slovenian national grid.</p><code>EPSG:3794 · D96/TM</code></div></div></li>
+        <li style="--c:var(--sage)"><b>Foundations</b><div class="more"><div><p>Four bored piles Ø1200, 7 m long, and two reinforced-concrete pile caps 1100 mm thick.</p><code>pile toe +325.75 · pile cap +333.85</code></div></div></li>
+        <li style="--c:#8fb3bd"><b>Substructure</b><div class="more"><div><p>Abutment walls RC 800, wing walls RC 450 with their slabs, and the RC corbels 635×840 that carry the deck.</p><code>12 elements</code></div></div></li>
+        <li style="--c:var(--teal)"><b>Superstructure</b><div class="more"><div><p>Deck slab RC 600 with cantilevers, edge caps, jointed and transition slabs. The soffit sits above the 100-year flood level.</p><code>Q100 +335.70 · soffit +336.21 · deck +336.94</code></div></div></li>
+        <li style="--c:var(--lime)"><b>Utilities and drainage</b><div class="more"><div><p>Road gullies, seepage and outlet pipes, utility chambers, cable carriers and paved gutters.</p><code>19 elements</code></div></div></li>
+        <li style="--c:var(--sun)"><b>Equipment and approaches</b><div class="more"><div><p>Waterproofing, asphalt layers, granite curbs, timber safety barriers, the steel railing, measuring plugs and the road approaches.</p><code>24 elements · then 1,462 rebars in the full model</code></div></div></li>
+      </ol>
+    </div>
+    <div class="build-3d">
+      <canvas id="build3d" aria-label="Construction sequence of the bridge, driven by scrolling" role="img"></canvas>
+      <span class="build-note">Scroll to build</span>
+      <div class="build-progress"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED: BRIDGE -->
+<section id="bridge" class="dark">
+  <div class="wrap">
+    <div class="feat-head">
+      <div>
+        <div class="kicker">Featured project · Slovenia · 2026</div>
+        <h2>Most Tunjščica — a georeferenced bridge information model</h2>
+      </div>
+      <p class="lead">Single-span slab bridge over the Tunjščica between Križ and Gora (Municipality of Komenda). As BIM consultant I drafted an ISO 19650 BIM Execution Plan answering the client's EIR, then built the multi-trade models from the 2D DWG drawings — structure with full 3D reinforcement, equipment, drainage, utilities, road approaches and watercourse — as ISO 19650-named IFC 4.3 files, georeferenced and federated on the Slovenian national grid. All eight files are loaded below.</p>
+    </div>
+    <div class="facts">
+      <div><b>IFC 4.3 ADD2</b><span>IfcBridge spatial structure</span></div>
+      <div><b>EPSG:3794</b><span>D96/TM + SVS2010 heights</span></div>
+      <div><b>1,462</b><span>reinforcing bars from GA301–GA311</span></div>
+      <div><b>8</b><span>IFC files — 7 disciplines + coordination model</span></div>
+    </div>
+
+    <div class="viewer" id="viewer">
+      <aside class="v-side">
+        <h4>Model files <button class="v-files-all" type="button" style="float:right;font:600 .62rem var(--sans);padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:var(--cream);color:var(--teal);cursor:pointer;letter-spacing:0;text-transform:none">show all</button></h4><div class="v-models"></div>
+        <h4>Filter by name</h4>
+        <input class="v-search" type="search" placeholder="e.g. P1, Og, WW, rebar…" aria-label="Filter elements by name">
+        <div class="v-mini"><button class="v-all" type="button">Show all</button><button class="v-none" type="button">Hide all</button><span class="v-count"></span></div>
+        <div class="v-names"></div>
+        <h4>IFC classes</h4><div class="v-classes"></div>
+      </aside>
+      <div class="v-stage">
+        <div class="v-bar">
+          <button data-view="iso">Iso</button><button data-view="top">Top</button><button data-view="front">Front</button><button data-view="side">Side</button>
+          <label class="b"><input type="checkbox" class="v-xray"> X-ray (show rebar)</label>
+          <button class="v-shot">Save image</button>
+          <label class="b">Open IFC <input type="file" class="v-file" accept=".ifc" multiple hidden></label>
+        </div>
+        <div class="v-canvas"><div class="v-status">Scroll here to load the 3D model…</div></div>
+      </div>
+      <aside class="v-side">
+        <h4>Georeference</h4><dl class="v-geo"><dd>—</dd></dl>
+        <a class="v-map" target="_blank" rel="noopener" hidden>Open location on OpenStreetMap ↗</a>
+        <h4>Selection</h4><div class="v-info"><p class="v-hint">Click an element to read its data and map coordinates.</p></div>
+      </aside>
+    </div>
+    <p style="margin-top:12px;font-size:.82rem;color:#9fb6bf">Drag to orbit · right-drag to pan · scroll to zoom. Tick files on or off, or press “only” to isolate one; type a name to isolate elements. Coordinates are computed from the model's own IfcMapConversion. Works fully offline.</p>
+
+    <div class="shots" id="bridge-shots"></div>
+  </div>
+</section>
+
+<!-- ISO 19650 -->
+<section id="iso" class="dark" style="background:var(--tealD);padding-top:80px">
+  <div class="wrap">
+    <div class="kicker">Information management</div>
+    <h2>ISO 19650 applied to the bridge</h2>
+    <p class="lead" style="margin-top:14px">I drafted the BEP to answer the client's Exchange Information Requirements under EN ISO 19650-2: container naming, CDE status codes, a shared coordinate system, IFC 4.3 classes and acceptance criteria all defined before modelling began.</p>
+
+    <div class="iso-grid">
+      <div class="card">
+        <h3>Container naming</h3>
+        <p>Every file name is metadata. Select a container to decode it.</p>
+        <div class="names" id="names"></div>
+        <div class="fields" id="fields"></div>
+      </div>
+      <div class="card">
+        <h3>Common Data Environment</h3>
+        <p>Status codes from the EIR. Models are shared at status ≥ S2 at least every 15 days.</p>
+        <div class="cde">
+          <div style="background:var(--cream);color:var(--teal);border-radius:12px 0 0 12px"><b>S0</b><small>Work in progress — task team only</small></div>
+          <div style="background:var(--lime);color:var(--teal)"><b>S1–S3</b><small>Shared — coordination, reference, review</small></div>
+          <div style="background:var(--sage);color:var(--teal)"><b>S4 → S5</b><small>Lead appointed party approval → client acceptance</small></div>
+          <div style="background:var(--sun);color:var(--teal)"><b>A1</b><small>Published — contractual</small></div>
+          <div style="background:var(--cream);color:var(--ink2);border-radius:0 12px 12px 0"><b>AR</b><small>Archived</small></div>
+        </div>
+        <h3 style="margin-top:26px">IFC spatial structure</h3>
+        <div class="tree">
+          <div><em>IfcProject</em> MTU – Most Tunjščica</div>
+          <div>└ <em>IfcSite</em> Križ – parc. 888</div>
+          <div>&nbsp;&nbsp;├ <em>IfcBridge</em> MTU01 (SLAB)</div>
+          <div>&nbsp;&nbsp;│&nbsp;&nbsp;├ <em>IfcBridgePart</em> FDN · AB1 · AB2 · SUP · DCK</div>
+          <div>&nbsp;&nbsp;├ <em>IfcRoad</em> LC-162041 → <em>IfcRoadPart</em> APP</div>
+          <div>&nbsp;&nbsp;├ <em>IfcFacility</em> CHN (watercourse works)</div>
+          <div>&nbsp;&nbsp;└ <em>IfcAlignment</em> road axis 0.0+00.00 – 0.1+94.79</div>
+        </div>
+      </div>
+      <div class="card elev">
+        <h3>Reference elevations</h3>
+        <p>For a bridge, shared elevations replace building storeys. The deck soffit clears the 100-year flood level.</p>
+        <svg viewBox="0 0 520 300" role="img" aria-label="Section diagram of bridge reference elevations">
+          <rect x="0" y="0" width="520" height="300" fill="none"/>
+          <path d="M0 215 Q120 210 170 238 L350 238 Q400 210 520 215 L520 300 L0 300Z" fill="#8EBD9D" opacity=".35"/>
+          <rect x="170" y="196" width="180" height="42" fill="#4c9bb8" opacity=".55"/>
+          <line x1="150" y1="196" x2="370" y2="196" stroke="#4c9bb8" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <rect x="120" y="155" width="280" height="22" fill="#EEE5C2"/>
+          <rect x="120" y="177" width="40" height="45" fill="#D3DC7C"/><rect x="360" y="177" width="40" height="45" fill="#D3DC7C"/>
+          <rect x="126" y="222" width="12" height="70" fill="#c9c2ad"/><rect x="142" y="222" width="12" height="70" fill="#c9c2ad"/>
+          <rect x="366" y="222" width="12" height="70" fill="#c9c2ad"/><rect x="382" y="222" width="12" height="70" fill="#c9c2ad"/>
+          <rect x="120" y="135" width="6" height="20" fill="#FAD564"/><rect x="394" y="135" width="6" height="20" fill="#FAD564"/>
+          <g font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#EEE5C2">
+            <line x1="400" y1="155" x2="440" y2="155" stroke="#EEE5C2" stroke-width=".7"/><text x="444" y="152">+336.94</text><text x="444" y="165" font-size="10" fill="#c9d6cf">top of deck</text>
+            <line x1="350" y1="177" x2="440" y2="185" stroke="#EEE5C2" stroke-width=".7"/><text x="444" y="186">+336.21</text><text x="444" y="199" font-size="10" fill="#c9d6cf">deck soffit</text>
+            <line x1="370" y1="196" x2="440" y2="217" stroke="#EEE5C2" stroke-width=".7"/><text x="444" y="220" fill="#FAD564">+335.70</text><text x="444" y="233" font-size="10" fill="#c9d6cf">Q100 flood</text>
+            <line x1="120" y1="222" x2="70" y2="222" stroke="#EEE5C2" stroke-width=".7"/><text x="4" y="219">+333.85</text><text x="4" y="232" font-size="10" fill="#c9d6cf">pile cap top</text>
+            <line x1="126" y1="292" x2="70" y2="292" stroke="#EEE5C2" stroke-width=".7"/><text x="4" y="289">+325.75</text><text x="4" y="300" font-size="10" fill="#c9d6cf">pile toe</text>
+            <text x="190" y="128" fill="#FAD564">freeboard 0.51 m</text>
+          </g>
+        </svg>
+      </div>
+      <div class="card">
+        <h3>Model rules & coordination</h3>
+        <ul class="checks">
+          <li>IfcMapConversion + IfcProjectedCRS in every IFC — no local-only coordinates</li>
+          <li>Shared origin at V3 (E 465 487.1768, N 118 267.1502), road axis rotated 335.50°</li>
+          <li>Element names start with drawing marks: piles P1–P4, abutments A1/A2, wing walls WW1–WW4, railings Og1–Og3</li>
+          <li>Different concrete classes split into separate objects (edge beam C30/37 vs deck C35/45)</li>
+          <li>Clash checks: piles vs gas pipe and water main, storm drain vs wing walls, telecom ducts vs walkway rebar</li>
+          <li>IfcBuildingElementProxy mapped to specific IFC 4.3 classes; remaining proxies flagged for remapping</li>
+          <li>Set-out check points P1–P4 verified against the PZI drawings within ±10 mm</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="wrap">
+    <div class="kicker">Research · TopBIM – Grupo Casais · Braga · 11/2025 – 08/2026</div>
+    <div class="r-grid">
+      <div>
+        <h2>BIM2Field — design model vs. as-built scan</h2>
+        <p class="lead" style="margin-top:16px">Industrial research with TopBIM (Grupo Casais) on a residential building in Mafamude. A point-cloud change-detection pipeline compares the design IFC with a LiDAR scan of the site and reports, element by element, what was built as designed, what deviates and what is still missing.</p>
+        <div class="flow4">
+          <div style="--c:var(--sun)"><b>Capture</b><p>Laser scan of the site (E57)</p></div>
+          <div style="--c:var(--lime)"><b>Align</b><p>Scan registered to the IFC — 92% of points within 10 cm</p></div>
+          <div style="--c:var(--sage)"><b>Detect</b><p>Deep-learning change classes per point</p></div>
+          <div style="--c:var(--teal)"><b>Report</b><p>Verdicts mapped back to IFC elements</p></div>
+        </div>
+        <div class="kpis">
+          <div><b>7.4 M</b><span>points classified</span></div>
+          <div><b>953</b><span>IFC elements assessed</span></div>
+          <div><b>15</b><span>IFC classes</span></div>
+        </div>
+        <p style="font-size:.86rem;color:var(--ink2)">Work in progress: the "unchanged" class is detected reliably, while additions and deviations are still being improved.</p>
+      </div>
+      <div class="chart">
+        <h3>Element verdicts by IFC class</h3>
+        <div class="legend"><span><i style="background:var(--sage)"></i>As designed</span><span><i style="background:var(--sun)"></i>Deviating</span><span><i style="background:#d9583b"></i>Not built yet</span><span><i style="background:#c8c1a4"></i>No scan coverage</span></div>
+        <div id="chart"></div>
+      </div>
+    </div>
+    <div class="gal" id="research-gal"></div>
+    <video id="research-video" controls preload="none"></video>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="kicker">Architecture and parametric design · 2021 – 2026</div>
+    <h2>From design to as-built</h2>
+    <p class="lead" style="margin-top:14px">Each project shows how far it went — concept, design, drawings, construction, completed — with the views from every stage.</p>
+    <div class="filters" id="filters"></div>
+    <div class="pgrid" id="projects"></div>
+  </div>
+</section>
+
+<dialog id="dlg"><div class="m-head"><span class="pill" id="m-eye"></span><button class="x" onclick="dlg.close()" aria-label="Close">✕</button></div><div class="m-body" id="m-body"></div></dialog>
+<div id="lb"><img alt=""><button class="c" aria-label="Close">✕</button><button class="p" aria-label="Previous">‹</button><button class="n" aria-label="Next">›</button><div class="cap"></div></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="kicker">Profile</div>
+        <h2>From design studio to construction site.</h2>
+        <p class="lead" style="margin-top:16px">Five years of experience across architectural design, multidisciplinary BIM coordination and construction site supervision, now completing the Erasmus Mundus BIM A+ master's. I work in Revit, Navisworks Manage, ArchiCAD and Dynamo on clash detection, model quality control and BEP implementation within an ISO 19650 Common Data Environment, and I bring Scan-to-BIM and BIM-to-Field methods — LiDAR, 360° capture, 4D and AI for automated QA/QC — to the site.</p>
+        <div class="comp">
+          <div><b>BIM management & standards</b><span>BEP · CDE · ISO 19650 · IFC / openBIM · digital as-built handover (DOE) · clash detection & resolution · federated models · model checking & QC audits</span></div>
+          <div><b>Scan-to-BIM & BIM-to-Field</b><span>LiDAR point clouds · 360° site capture · as-built verification · 4D simulation · automated progress tracking · digital twin</span></div>
+          <div><b>Computational design & AI</b><span>Dynamo · Python · DesignScript · computer-vision QA/QC</span></div>
+          <div><b>Architecture & site</b><span>Design development to execution (EXE) · building permits · feasibility & cost estimates · contractor coordination · site supervision</span></div>
+          <div><b>Training & communication</b><span>BIM team training · stakeholder coordination with clients, designers, contractors and authorities</span></div>
+        </div>
+        <div class="skills">
+          <span style="--c:var(--sun)">Revit</span><span style="--c:var(--sun)">Navisworks Manage</span><span style="--c:var(--sun)">Solibri</span><span style="--c:var(--lime)">ArchiCAD</span><span style="--c:var(--lime)">AutoCAD</span><span style="--c:var(--lime)">Dynamo · Python · DesignScript</span><span style="--c:var(--sage)">Bexel Manager (4D/5D)</span><span style="--c:var(--sage)">Autodesk Forma</span><span style="--c:var(--sage)">Plannerly</span><span>Enscape</span><span>Lumion</span><span>Adobe Creative Suite</span><span>Microsoft Office</span>
+        </div>
+      </div>
+      <div>
+        <div class="kicker">Experience</div>
+        <ul class="tl">
+          <li><small>10/2026</small><b>BIM Consultant — bridge infrastructure</b><em>Engineering firm specialised in bridges · Slovenia</em><span>Model BEP aligned with ISO 19650 answering the client's EIR and Slovenian rules; multi-trade bridge models from 2D DWG; georeferencing and federation; full 3D rebar; a repeatable EIR-compliant workflow for future commissions.</span></li>
+          <li><small>11/2025 – 08/2026</small><b>BIM Research Collaborator — BIM-to-Field</b><em>TopBIM · Grupo Casais · Braga, Portugal</em><span>LiDAR + 360° framework reconciling design Revit models with as-built conditions; AI QA/QC pipeline for defect detection; progress tracking toward a living digital twin; CDE-based validation with TopBIM's engineers.</span></li>
+          <li><small>01/2024 – 08/2025</small><b>Project Architect & BIM Coordinator</b><em>Private clients · Yaoundé, Cameroon</em><span>3,000 m² private residence: coordinated Revit model (architecture, structure, MEP), building permit, tender analysis and site supervision. Villa Papillon (600 m²): BIM design, renders, permit and construction follow-up.</span></li>
+          <li><small>05/2020 – 06/2025</small><b>Architecture Lecturer</b><em>IFPI SUP · Yaoundé</em><span>Five BTS cohorts trained in BIM fundamentals, 3D modelling and technical documentation; curricula and assessments in architecture, construction and urban planning.</span></li>
+          <li><small>03/2022 – 01/2024</small><b>Architect</b><em>PJM Services · Douala</em><span>Represented ONAC on the Douala building-permit review committee; BIM design and coordination of 10+ projects; parallel site supervision; obtained licence ONAC N° 726.</span></li>
+          <li><small>09/2021 – 09/2023</small><b>Consulting Architect</b><em>AVAS Contractors & CAPSA · Yaoundé</em><span>10+ residential projects designed and modelled; feasibility studies, cost estimates and site compliance control.</span></li>
+          <li><small>09/2020 – 02/2022</small><b>BIM Architect</b><em>ARCHI-PAT · Plobsheim, France</em><span>Revit and ArchiCAD production and multidisciplinary coordination on a hotel, a villa, a gas station and a storage-and-office building in France and Cameroon.</span></li>
+          <li><small>2015 – 2019</small><b>Internships</b><em>Alliance Construction · Cabinet MHA</em><span>100-unit housing programme site coordination; drawings and 3D models for 5+ large projects including Malentouen Town Hall.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="edu">
+      <div><small>2025 – 2026</small><b>European Master in BIM A+ — BIM Manager</b><span>University of Minho (PT) & University of Ljubljana (SI)</span></div>
+      <div><small>2019 – 2021</small><b>Master's, Architecture & Urban Planning</b><span>University of Douala</span></div>
+      <div><small>2015 – 2018</small><b>Bachelor's, Architecture & Urban Planning</b><span>University of Douala</span></div>
+      <div><small>2013 – 2015</small><b>HND (DSEP), Civil Engineering</b><span>Institut Siantou Supérieur</span></div>
+      <div><small>Licence</small><b>Licensed Architect — ONAC N° 726</b><span>National Order of Architects of Cameroon</span></div>
+      <div><small>Volunteering</small><b>Mentor, Urega Foundation</b><span>Pan-African NGO · 2021 – present</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="dark">
+  <div class="wrap">
+    <div class="kicker">Contact</div>
+    <h2>Let's coordinate your next model.</h2>
+    <div class="contact-grid">
+      <a href="mailto:ulrichjackson@gmail.com"><small>Email</small><b>ulrichjackson@gmail.com</b></a>
+      <a href="tel:+351920235470"><small>Phone</small><b>+351 920 235 470</b></a>
+      <a href="https://linkedin.com/in/matakon-jackson-ulrich" target="_blank" rel="noopener"><small>LinkedIn</small><b>linkedin.com/in/matakon-jackson-ulrich</b></a>
+      <div><small>Based in</small><b>Porto, Portugal — open to relocation</b></div>
+      <div><small>Languages</small><b>French · English (both native)</b></div>
+      <div><small>Licence</small><b>Architect, ONAC N° 726</b></div>
+    </div>
+    <div class="btns" style="margin-top:28px">
+      <a class="btn fill" href="mailto:ulrichjackson@gmail.com">Send an email</a>
+      <button class="btn" onclick="print()">Print / save as PDF</button>
+    </div>
+    <p style="margin-top:24px;color:#c9d6cf">Open to BIM coordinator, BIM manager and project architect roles in Europe and internationally.</p>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Ulrich Jackson Matakon Mugnutou · ONAC N° 726</span><span>Offline portfolio — no internet needed</span></div></footer>
+
+<script src="assets/ifc-viewer.js"></script>
+<script src="models/tunjscica-models.js"></script>
+<script src="models/bridge-lite.js"></script>
+<script>
+/* ================= CONTENT ================= */
+const P = "Projects/";
+const BR = P + "01_NG_PZI_Most Tunjščica_Bridge Project/";
+const MF = P + "Mafamude MECPT A2/";
+
+const BRIDGE_SHOTS = [
+  [BR + "Screenshot 2026-10-05 193045.png", "Bridge model in Revit"],
+  [BR + "Screenshot 2026-10-05 192558.png", "Model view"],
+  [BR + "Screenshot 2026-10-05 193712.png", "Model view"],
+];
+const BRIDGE_LINKS = [
+  [BR + "2_NG_PZI_Most Tunjščica_GA301-GA311-armatura (1).pdf", "Reinforcement drawings GA301–GA311 (PDF)"],
+  [BR + "MTU-OKO-ZZ-ZZZ-EP-XXX-PZ-0001 – Exchange Information Requirements.md", "Exchange Information Requirements"],
+];
+
+const CONTAINERS = [
+  "MTU-OKO-ZZ-ZZZ-MC-ZZZ-PZ-0001",
+  "MTU-OKO-BRG-ZZZ-M3-STR-PZ-0001",
+  "MTU-OKO-EQP-DCK-M3-OAR-PZ-0001",
+  "MTU-OKO-DRN-ZZZ-M3-HAP-PZ-0001",
+  "MTU-OKO-UTIL-ZZZ-M3-SAF-PZ-0001",
+  "MTU-OKO-ROAD-APP-M3-IRO-PZ-0001",
+  "MTU-OKO-WTR-CHN-M3-HID-PZ-0001",
+  "MTU-OKO-ZZ-ZZZ-M3-TOP-XX-0001",
+];
+const CODES = {
+  project:{MTU:"Most Tunjščica"},
+  originator:{OKO:"Občina Komenda (appointing party)"},
+  volume:{ZZ:"All",BRG:"Bridge structure",EQP:"Bridge equipment",ROAD:"Road & approaches",WTR:"Watercourse works",DRN:"Drainage",UTIL:"Utilities"},
+  level:{ZZZ:"Several parts",DCK:"Deck equipment",APP:"Approaches",CHN:"Channel & banks"},
+  type:{M3:"3D model",MC:"Federated model"},
+  role:{ZZZ:"Multidisciplinary",STR:"Structural (bridge)",OAR:"Engineering structures",HAP:"Rainwater drainage",SAF:"Affected services",IRO:"Road infrastructure",HID:"Hydraulic – watercourse",TOP:"Topography / survey"},
+  phase:{PZ:"PZI construction design",XX:"No phase"},
+};
+const FIELD_NAMES = [["project","Project"],["originator","Originator"],["volume","Volume / system"],["level","Location"],["type","Type"],["role","Discipline"],["phase","Phase"],["number","Number"]];
+
+const CHART = [ // IFC class, unchanged, deviating, deleted/not built, no coverage
+  ["IfcWallStandardCase",74,112,13,0],["IfcBuildingElementProxy",91,29,85,13],["IfcBeam",36,58,32,1],["IfcRailing",93,9,1,6],
+  ["IfcFurnishingElement",28,15,57,0],["IfcSlab",37,9,6,0],["IfcWall",27,13,4,1],["IfcDoor",21,5,1,0],["IfcFlowTerminal",9,5,8,2],
+  ["IfcWindow",19,1,0,0],["IfcCovering",10,0,2,0],["IfcPlate",1,4,5,0],["IfcStairFlight",5,0,1,0],["IfcColumn",2,0,0,0],["IfcReinforcingBar",0,0,2,0]];
+
+const MF_IMGS = ["Screenshot 2026-06-13 021149.png","Screenshot 2026-06-13 021242.png","Screenshot 2026-06-13 021347.png","Screenshot 2026-06-13 021849.png",
+  "Screenshot 2026-06-12 143251.png","Screenshot 2026-06-12 193036.png","Screenshot 2026-06-13 020748.png","Screenshot 2026-06-11 000319.png",
+  "Screenshot 2026-06-11 000017.png","Screenshot 2026-06-12 010902.png","Screenshot 2026-06-12 010925.png","Screenshot 2026-05-18 163129.png",
+  "20260331_100628.jpg","20260507_152611.jpg","WhatsApp Image 2026-05-07 at 16.36.08.jpeg"].map(f => [MF + f, "BIM2Field — " + f.replace(/\.\w+$/,"")]);
+
+/* Stages: concept, design, drawings, construction, completed */
+const STAGES = [["Concept","var(--sun)"],["Design","var(--lime)"],["Drawings","var(--sage)"],["Construction","#4c9bb8"],["As-built","var(--teal)"]];
+const range = (a,b,f) => Array.from({length:b-a+1},(_,i)=>f(a+i));
+
+const PROJECTS = [
+ { id:"nautilus", code:"Parametric design", title:"Bamboo Nautilus Pavillon", type:"Pavilion", place:"Concept project", year:"2026",
+   dir:"Bamboo Nautilus Pavillon/", reached:2, cover:"5 Final renders/02 Final render 2.jpg",
+   short:"An open bamboo pavilion for art, generated in Dynamo from the spiral of the nautilus shell.",
+   text:"A pavilion for showing paintings and sculptures, built in bamboo and open to the landscape. Its form follows the logarithmic spiral of the nautilus shell: two vaults sweep around a shared centre and open in opposite directions, so visitors walk through from one arch to the other. The geometry is driven in Dynamo, where base curves are rotated about the vertical axis, trimmed and swept along profile arcs. It is then divided into bamboo ribs and panels and brought into Revit.",
+   facts:{Role:"Design and parametric modelling",Tools:"Revit · Dynamo · DesignScript",Footprint:"About 20 × 10 m (concept sketch)",Material:"Bamboo ribs and split-bamboo panels on a stone plinth"},
+   points:["Concept: nautilus and logarithmic spiral, plan set out on an a–b–a grid","Dynamo: base and trim curves, profile arcs, swept shell surfaces","Panelling compared on three criteria: cut bamboo area, coverage ratio, number of unique panels","Final renders: AI-assisted (Nano Banana) from the Revit model"],
+   rows:[["concept","Concept","Sketches and spiral geometry","var(--sun)"],["dynamo","Parametric design","Dynamo graphs","var(--lime)"],["structure","Structure and panelling","Ribs and panels in Dynamo","var(--sage)"],["revit","Revit model","Model views","#4c9bb8"],["renders","Final renders","AI-assisted renders from the Revit model","var(--teal)"]],
+   stages:{
+     concept:[["1 Concept/01 Nautilus spiral sketch.jpg","Nautilus spiral sketch"],["1 Concept/02 Logarithmic spiral reference.jpg","Reference: logarithmic spiral"],["1 Concept/03 Spiral growth reference.jpg","Reference: spiral growth around a centre"],["1 Concept/04 Plan geometry sketch 20x10 m.jpg","Plan geometry sketch, 20 × 10 m"],["1 Concept/05 Shell and axes sketch.jpg","Shell and axes sketch"],["1 Concept/06 Profile and trim curves sketch.jpg","Profile curve, trim curve and vertical ribs"]],
+     dynamo:[["2 Parametric design/01 Dynamo base and trim curves.jpg","Dynamo: base curves (240° rotation) and trim curves"],["2 Parametric design/02 Dynamo arcs and swept surface.jpg","Dynamo: arcs and swept surface"],["2 Parametric design/03 Dynamo panel optimisation.jpg","Dynamo: panels and evaluation criteria"]],
+     structure:[["3 Structure and panelling/01 Rib structure wireframe.jpg","Rib structure"],["3 Structure and panelling/02 Panelled shells.jpg","Panelled shells"]],
+     revit:[["4 Revit model/01 Revit shell with ribs.jpg","Revit: shell with ribs"],["4 Revit model/02 Revit panelled pavilion.jpg","Revit: panelled pavilion"],["4 Revit model/03 Revit render side view.jpg","Revit: side view"]],
+     renders:[1,2,3,4,5].map(i=>[`5 Final renders/0${i} Final render ${i}.jpg`,`Final render ${i}`])} },
+
+ { id:"badenkop", code:"P-0074", title:"Motel Badenkop", type:"Hospitality", place:"Bangou (Badenkop), West Region", year:"2025",
+   dir:"1 P-0074 PROJET MOTEL BADENKOP/", reached:3,
+   short:"A terraced motel on a steep 795 m² plot, rooted in Bamileke building culture.",
+   text:"Set on a steeply sloping 795 m² plot, the motel steps down the hill in successive levels so that each floor opens to the landscape and is naturally ventilated. Its gabled volume reinterprets the Bamileke pitched house; a brass screen with indigenous geometric motifs and a mural wall inspired by ndop cloth carry the cultural identity.",
+   facts:{Role:"Architect (independent, ONAC N° 726)",Phase:"APD — 15 Sept 2025",Programme:"11 rooms on 3 levels, reception, lounge, panoramic terrace",Package:"148-page APD: all trade lots, structure, CCTP, DQE"},
+   points:["Garden level: 1 high-standard room, 3 premium rooms, laundry, plant rooms","Ground floor: reception, 3 premium rooms, kitchen, lounge, panoramic terrace","Upper floor: 4 premium rooms"],
+   stages:{concept:["20250731_191204.jpg"], design:range(2,9,i=>`Scene ${i}.png`), drawings:{pdf:"CA_PROJET DE CONSTRUCTION D’UN MOTEL A BANGOU AU LIEU-DIT BADENKOP_APD PDF_15 09 2025.pdf",label:"APD drawing set, 148 pages"}} },
+
+ { id:"bastos", code:"P-0077", title:"Royal Air Maroc agency", type:"Interior", place:"Nouvelle Route Bastos, Yaoundé", year:"2025",
+   dir:"10 P-0077 PROJET AGENCE ROYAL AIR MAROC NOEVELLE ROUTE BASTOS/", reached:3,
+   short:"Interior redesign of an airline sales agency over two compact floors.",
+   text:"Renovation and interior design of the airline's Yaoundé agency: a welcoming reception and waiting hall on the ground floor and the manager's office upstairs, organised for a compact two-floor footprint.",
+   facts:{Role:"Architect (independent, ONAC N° 726)",Phase:"APS — 3 Oct 2025",Programme:"Reception & waiting hall (77.7 m²), staff rest room, manager's office"},
+   points:[],
+   stages:{design:["Rendu Scene 01.jpg","Rendu Scene 1.jpg","Rendu Scene 1.1.jpg",...[2,3,4,7,8,9,10,11,12,13,14,15,16,17].map(i=>`Rendu Scene ${i}.jpg`),"projet Bastos.png","projet Bastos 2.png"],
+     drawings:{pdf:"P-0077 PROJET AGENCE ROYAL AIR MAROC NOUVELLE ROUTE BASTOS_03 10 2025.pdf",label:"APS set, 23 pages"}} },
+
+ { id:"papillon", code:"P-0050", title:"Villa Papillon", type:"Residential", place:"Obala, Centre Region", year:"2023 – 2025",
+   dir:"4 P-0050 PROJET VILLA NYOME/", reached:4,
+   short:"A family villa with guest house, followed from APD to construction.",
+   text:"A single-storey family villa with a separate guest house. I produced the full APD — architecture, structure, MEP layouts, joinery, finishes and bill of quantities — then followed the project on site.",
+   facts:{Role:"Project architect",Phase:"APD — 20 Apr 2023 → construction",Area:"600 m² (villa + guest house)",Package:"76-page APD with DQE"},
+   points:["Living/dining, guests' lounge, master suite and 3 bedrooms","Guest house with bedroom and bathroom","External works with drainage channels and paving"],
+   stages:{design:range(1,10,i=>`P-0050 PROJET VILLA NYOME_RENDU ${i}.png`), drawings:{pdf:"01 APD VILLA PAPILLON_20 04 2023.pdf",label:"APD drawing set, 76 pages"},
+     construction:["20231014_143852.jpg","20231023_141325.jpg","20240203_092049.jpg","20240212_230308.jpg"],
+     asbuilt:["Screenshot 2025-09-30 145537.jpg","Screenshot 2025-09-30 145745.jpg"]} },
+
+ { id:"mvogada", code:"SS+R+3", title:"Mvog Ada apartments", type:"Residential", place:"Mvog Ada, Yaoundé", year:"2022 – 2023",
+   dir:"2 PROJET DE CONSTRUCTION D'UN BATIMENT SOUS SOL+R+3/", reached:5,
+   short:"Ten apartments on a steep 1,744 m² site — redesigned, permitted and supervised to completion.",
+   text:"The building was already at structural stage when I joined as part of the PJM Services team. I reworked the plans to improve the layouts before works resumed, prepared the building-permit file for the Yaoundé urban council, then ran weekly site meetings and progress, cost and materials reports until completion.",
+   facts:{Role:"Architect (PJM Services, ONAC traineeship)",Period:"2022 – 2023",Site:"1,744 m², strong slope",Programme:"2 × 3-bedroom apartments per level"},
+   points:["Plan optimisation before works resumed","Building permit — Communauté Urbaine de Yaoundé","Weekly site meetings with minutes","Progress, budget and materials reports"],
+   stages:{design:range(2,9,i=>`2_${i} - Photo.jpg`), drawings:{pdf:"DOSSIER PLANS MVOG AGA. compressé.pdf",label:"Architecture, plumbing & electrical plans"},
+     asbuilt:["20230807_112340.jpg","20230807_112342.jpg","20230807_112347.jpg","20230807_112352.jpg","20230807_112404.jpg"]} },
+
+ { id:"kribi", code:"PJMS", title:"Complexe IDA", type:"Hospitality", place:"Londji II, Kribi", year:"2022 – 2024",
+   dir:"PJMS_projet centre touristique kribi-RC/", reached:4,
+   short:"A 1-hectare beach resort turned toward the Atlantic, from studies to construction.",
+   text:"A seaside resort on just over one hectare: a central R+2 building with penthouse and rooftop lounge, studios, pool with cascade, pool bar, gym and beauty institute. With PJM Services I worked on the revised studies (ESQ, APS, APD), the building permit, the financing dossier and the follow-up of works.",
+   facts:{Role:"Architect (PJM Services)",Site:"≈ 1 ha, Atlantic coast",Floor_area:"3,392 m² in total",Package:"Permit file, financing dossier (DRDF), DCE"},
+   points:["Every space oriented to the ocean and its breeze","Cross-ventilation to reduce cooling loads","Financing dossier with business plan for lenders"],
+   stages:{design:range(1,7,i=>`1_${i} - Photo.jpg`), drawings:{pdf:"GPJMS_PROJET_KRIBI__TF 8777_Dossier_DRDF_18NOV_2023-Ver 1.pdf",label:"Financing dossier with plans"},
+     construction:["SITE/20230621_121628.jpg","SITE/20230621_121649.jpg","SITE/20230621_122140.jpg","SITE/20230621_124258.jpg","SITE/20230621_124834.jpg","20230621_122146.jpg","20230621_124846.jpg",
+       "SITE/20240727_130653.jpg","SITE/20240727_130657.jpg","SITE/20240727_135832.jpg"]} },
+
+ { id:"canopia", code:"007P", title:"Canopia Home", type:"Interior", place:"Bastos, Yaoundé", year:"2021 – 2022",
+   dir:"3 007P-Canopia Home/", reached:4,
+   short:"A private house converted into a guest house — permit set and interiors.",
+   text:"Conversion of an existing house into a guest house. With AVAS Contractors I prepared the building-permit drawings and designed the interiors — rooms, suites and a VIP suite — then followed the works.",
+   facts:{Role:"BIM architect (ARCHI-PAT / AVAS Contractors)",Period:"Permit 2021 · works 2022",Programme:"Guest rooms, suites, VIP suite, breakfast lounge"},
+   points:["Permit drawings with the architect of record","Interior layouts, finishes and lighting"],
+   stages:{design:[...range(1,5,i=>`AVAS Con_Interieur Canopia home_Chambre 1_${i}.jpg`),...range(1,6,i=>`AVAS Con_Interieur Canopia home_Suite 1_${i}.jpg`),...range(1,9,i=>`AVAS Con_Interieur Canopia home_Suite VIP_${i}.jpg`)],
+     drawings:{pdf:"PLANS CANOPIA HOME_09 07 2021.pdf",label:"Building-permit set, 18 pages"},
+     construction:["20220114_122642.jpg","20220114_123006.jpg","20220315_102538.jpg","20220315_102559.jpg","20220315_102941.jpg","20220315_181335.jpg","20220319_143045.jpg","20220319_143348.jpg"]} },
+
+ { id:"bank", code:"022P", title:"Acces Bank modular branch", type:"Commercial", place:"Cameroon", year:"2022",
+   dir:"1 022P_Projet Street bank/", reached:2,
+   short:"A relocatable bank branch built from shipping containers, in one- and two-level options.",
+   text:"For the bank's market entry, a branch that can be assembled, dismantled and moved as the network grows. Two options were studied: a single-level layout and a two-level scheme with meeting room and archives upstairs.",
+   facts:{Role:"Lead design architect (AVAS Contractors)",Date:"20 Apr 2022",Options:"1 level (prop. 1.4) · 2 levels (prop. 2.5)"},
+   points:["Ground floor: reception, waiting, cash desks, ATM, technical room","Upper floor (option 2): meeting room, archives, staff reception"],
+   stages:{design:["022P_Projet street Bank front.jpg","022P_Projet street Bank back.jpg","022P_Projet street Bank iso.jpg","022P_Projet street Bank iso 2.jpg",
+     ...[1,2,"2.1",3,4,5,6,7,8,9,10,19,20,25,26].map(i=>`022P_Projet street Bank iso_ prop 2_${i}.jpg`),"1.jpg",...range(1,10,i=>`1_${i} - Photo.jpg`),...range(1,4,i=>`2_${i} - Photo.jpg`)],
+     drawings:{pdf:"2.5_AVAS CONTRACTORS_Prop 2.5_Projet Street bank_20 04 2022.pdf",label:"Two-level proposal",pdf2:"1.4_AVAS CONTRACTORS_Prop 1.4_Projet Street bank_20 04 2022.pdf",label2:"One-level proposal"}} },
+
+ { id:"studio", code:"Studio", title:"Les Tours M&N — La Cité des Deux Monts", type:"Academic", place:"Nkongsamba, Littoral Region", year:"Master studio",
+   dir:"14 Studio d'achitecture e Annee Projet Urbain/", reached:2,
+   short:"Two cocoa-pod towers protecting a new green heart for Nkongsamba.",
+   text:"An urban studio project for a town built on coffee, cocoa and its railway. Two eleven-level towers, shaped like the halves of a cocoa pod, shelter a courtyard that replaces an informal dump. Glass skywalk rings crown both towers; parking goes underground. Group project (5 students); my individual part was the rooftop tourist centre.",
+   facts:{Role:"Group of 5 · individual board: rooftop tourist centre",Programme:"Tourist centre, housing, offices, multipurpose hall, supermarket",Height:"R+10 + roof terrace"},
+   points:["Urban plan, zoning and cycle/pedestrian routes","Skywalk: glass floor and walls on a steel structure","Rooftop bar, panoramic room, R+10 and roof plans, sections AA/BB/CC"],
+   stages:{concept:["Presentation Board Studio 2.2.jpg"], design:["Presentation Board Studio 3.2.jpg"], drawings:{imgs:["Presentation Board Studio 5 copy copy-01-01.jpg"],label:"Individual board — plans and sections"}} },
+];
+
+/* ================= ENGINE ================= */
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const enc = (p) => p.split("/").map(encodeURIComponent).join("/");
+const imgTag = (src, alt) => `<img loading="lazy" src="${enc(src)}" alt="${alt.replace(/"/g,"&quot;")}" onerror="this.outerHTML='<div class=missing>image not found<br>${alt.replace(/'/g,"").replace(/"/g,"")}</div>'">`;
+
+/* lightbox */
+let LB = [], LBi = 0;
+function openLB(list, i){ LB = list; LBi = i; showLB(); $("#lb").classList.add("on"); }
+function showLB(){ const [s,c]=LB[LBi]; $("#lb img").src=enc(s); $("#lb .cap").textContent=`${c} · ${LBi+1}/${LB.length}`; }
+$("#lb .c").onclick=()=>$("#lb").classList.remove("on");
+$("#lb .p").onclick=()=>{LBi=(LBi-1+LB.length)%LB.length;showLB()};
+$("#lb .n").onclick=()=>{LBi=(LBi+1)%LB.length;showLB()};
+addEventListener("keydown",e=>{ if(!$("#lb").classList.contains("on"))return; if(e.key==="Escape")$("#lb").classList.remove("on"); if(e.key==="ArrowRight")$("#lb .n").click(); if(e.key==="ArrowLeft")$("#lb .p").click(); });
+function gallery(el, list){ el.innerHTML = list.map(([s,c],i)=>`<figure data-i="${i}">${imgTag(s,c)}</figure>`).join(""); el.onclick=e=>{const f=e.target.closest("figure"); if(f) openLB(list,+f.dataset.i);}; }
+
+/* bridge */
+gallery($("#bridge-shots"), BRIDGE_SHOTS);
+$("#bridge-shots").insertAdjacentHTML("afterend", `<div class="btns" style="margin-top:20px">${BRIDGE_LINKS.map(([h,l])=>`<a class="btn" style="border-color:var(--cream);color:var(--cream)" href="${enc(h)}" target="_blank">${l}</a>`).join("")}</div>`);
+
+function decode(name){
+  const p = name.split("-"), keys = ["project","originator","volume","level","type","role","phase","number"];
+  $("#fields").innerHTML = keys.map((k,i)=>`<div><small>${FIELD_NAMES[i][1]}</small><b>${p[i]}</b><span>${(CODES[k]||{})[p[i]] || (k==="number"?"Sequence":"")}</span></div>`).join("");
+}
+$("#names").innerHTML = CONTAINERS.map((n,i)=>`<button class="${i===1?"on":""}">${n}.ifc</button>`).join("");
+$("#names").onclick = e => { const b=e.target.closest("button"); if(!b) return; $$("#names button").forEach(x=>x.classList.toggle("on",x===b)); decode(b.textContent.replace(".ifc","")); };
+decode(CONTAINERS[1]);
+
+/* viewer — loads when scrolled into view */
+let viewerStarted = false;
+new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting && !viewerStarted){ viewerStarted=true; o.disconnect(); startViewer(); } },{rootMargin:"200px"}).observe($("#viewer"));
+function startViewer(){
+  if(!window.IFCViewer){ $(".v-status").textContent="3D engine file missing (assets/ifc-viewer.js)."; return; }
+  window.IFCViewer.createViewer($("#viewer"), { entries: window.IFC_MODELS || [] }).catch(e=>{ console.error(e); $(".v-status").textContent="Could not start the 3D viewer in this browser."; });
+}
+
+/* research */
+$("#chart").innerHTML = CHART.map(([c,u,d,x,n])=>{ const t=u+d+x+n; const w=v=>(v/t*100).toFixed(1)+"%";
+  return `<div class="row"><span>${c}</span><div class="bar" title="${u} as designed · ${d} deviating · ${x} not built · ${n} no coverage"><i style="width:${w(u)};background:var(--sage)"></i><i style="width:${w(d)};background:var(--sun)"></i><i style="width:${w(x)};background:#d9583b"></i><i style="width:${w(n)};background:#c8c1a4"></i></div><small>${t}</small></div>`; }).join("");
+gallery($("#research-gal"), MF_IMGS);
+$("#research-video").src = enc(MF + "Results/MP4-BIM Aplus Ulrich Jackson Matakon-08-09-2026.mp4");
+
+/* projects */
+const types = ["All", ...new Set(PROJECTS.map(p=>p.type))];
+$("#filters").innerHTML = types.map((t,i)=>`<button class="${i?"":"on"}">${t}</button>`).join("");
+$("#filters").onclick = e => { const b=e.target.closest("button"); if(!b) return; $$("#filters button").forEach(x=>x.classList.toggle("on",x===b)); $$(".pcard").forEach(c=>c.classList.toggle("hide", b.textContent!=="All" && c.dataset.t!==b.textContent)); };
+function cover(p){ if(p.cover) return p.cover; const s=p.stages; return (s.asbuilt||s.design||s.concept||s.drawings?.imgs||[])[0]; }
+$("#projects").innerHTML = PROJECTS.map(p=>`
+  <button class="pcard" data-id="${p.id}" data-t="${p.type}">
+    <div class="ph">${imgTag(P+p.dir+cover(p), p.title)}</div>
+    <div class="tx"><div class="meta">${p.type} · ${p.place} · ${p.year}</div><h3>${p.title}</h3><p>${p.short}</p>
+      <div class="stagebar">${STAGES.map(([,c],i)=>`<i class="${i<p.reached?"on":""}" style="--c:${c}"></i>`).join("")}</div>
+      <div class="stagelab"><span>Concept</span><span>${STAGES[p.reached-1][0]}</span></div></div>
+  </button>`).join("");
+$("#projects").onclick = e => { const b=e.target.closest(".pcard"); if(b) openProject(PROJECTS.find(p=>p.id===b.dataset.id)); };
+
+function openProject(p){
+  const s = p.stages, base = P + p.dir;
+  $("#m-eye").textContent = `${p.code} · ${p.type}`;
+  const facts = Object.entries(p.facts).map(([k,v])=>`<dt>${k.replace("_"," ")}</dt><dd>${v}</dd>`).join("");
+  const rows = (p.rows || [
+    ["concept", "Concept", "Sketches and first ideas", STAGES[0][1]],
+    ["design", "Design", "Renders and design views", STAGES[1][1]],
+    ["drawings", "Drawings", "Technical documentation", STAGES[2][1]],
+    ["construction", "Construction", "Site follow-up", STAGES[3][1]],
+    ["asbuilt", "As-built", "Completed building", STAGES[4][1]],
+  ]).filter(([k])=>s[k]);
+  $("#m-body").innerHTML = `<h2>${p.title}</h2><p style="color:var(--ink2);margin-top:6px">${p.place} · ${p.year}</p>
+    <div class="m-cols"><div><p>${p.text}</p>${p.points.length?`<ul>${p.points.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div><dl>${facts}</dl></div>
+    <div class="timeline">${rows.map(([k,lab,sub,c],ri)=>{
+      const v = s[k]; let links = "", imgs = Array.isArray(v) ? v : (v.imgs||[]);
+      if(!Array.isArray(v)){ if(v.pdf) links += `<a href="${enc(base+v.pdf)}" target="_blank">Open ${v.label} ↗</a><br>`; if(v.pdf2) links += `<a href="${enc(base+v.pdf2)}" target="_blank">Open ${v.label2} ↗</a>`; if(v.pages) imgs = v.pages; }
+      return `<div class="tstage" style="--c:${c}"><div class="lab"><b>${lab}</b><small>${sub}${imgs.length?` · ${imgs.length} views`:""}</small>${links}</div><div class="gal" data-row="${ri}"></div></div>`; }).join("")}</div>`;
+  rows.forEach(([k,lab],ri)=>{ const v=s[k]; const imgs = Array.isArray(v)?v:(v.pages||v.imgs||[]); if(imgs.length) gallery($(`[data-row="${ri}"]`,$("#m-body")), imgs.map(f=>Array.isArray(f)?[base+f[0], `${p.title} — ${f[1]}`]:[base+f, `${p.title} — ${lab}`])); });
+  dlg.showModal(); dlg.scrollTop = 0;
+}
+dlg.addEventListener("click", e=>{ if(e.target===dlg) dlg.close(); });
+$$("#menu a").forEach(a=>a.onclick=()=>$("#menu").classList.remove("open"));
+</script>
+<script src="assets/motion.js"></script>
+</body>
+</html>
